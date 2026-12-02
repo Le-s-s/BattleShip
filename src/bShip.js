@@ -80,7 +80,6 @@ const bShip = (function () {
       return this.board;
     }
     gameOver() {
-      //figure this out...
       for (const value of this.board.values()) {
         if (typeof value === "object") {
           return false;
@@ -180,23 +179,10 @@ const bShip = (function () {
       this.target = new Map();
     }
     startPlacement(isPlayer, x, y, s, v) {
-      let maxShips = 8;
+      let allowedShips = [5, 4, 3, 3, 2];
+      let maxShips = 5;
       let placed = 0;
       if (isPlayer === false) {
-        while (placed < maxShips) {
-          // bot placement algo
-          let x = Math.floor(Math.random() * 10);
-          let y = Math.floor(Math.random() * 10);
-          let s = Math.floor(Math.random() * (5 - 2 + 1)) + 2;
-          let v = Math.round(Math.random());
-          let ship = this.board.placeShip(x, y, s, Boolean(v), placed);
-          if (ship === "Ship placed") {
-            placed++;
-          }
-        }
-      } else {
-        let maxShips = 8;
-        let placed = 0;
         while (placed < maxShips) {
           // bot placement algo
           let x = Math.floor(Math.random() * 10);
@@ -217,57 +203,3 @@ const bShip = (function () {
   return { ship, gameboard, player, startGame };
 })();
 export default bShip;
-
-//old
-
-// if (vertical === true) {
-// }
-// if (
-//   n2 >= this.min[1] &&
-//   n2 <= this.max[1] &&
-//   n1 >= this.min[0] &&
-//   n1 <= this.max[0]
-// ) {
-//   let cShip = new ship(n1, n2, s);
-//   if (vertical === true) {
-//     const v = [`${n1} ${n2 - i}`, `${n1} ${n2 + i}`];
-//     if (n2 - s >= this.min[1] || n2 + s <= this.max[1]) {
-//       v.forEach((element) => {
-//         const pos = [];
-//         for (let i = 0; i < s; i++) {
-//           if (this.board().has(element)) {
-//             continue;
-//           }
-//           pos.push(element);
-//           if (i === s) {
-//             for (let j = 0; j < pos.length; j++) {
-//               this.board.set(pos[j], cShip);
-//             }
-//           }
-//         }
-//       });
-//     }
-//   } else {
-//     if (n1 - s >= this.min[0] || n1 + s <= this.max[0]) {
-//       for (let i = 0; i < s; i++) {
-//         const h = [`${n1 - i} ${n2}`, `${n1 + i} ${n2}`];
-//         for (const element of h) {
-//           const pos = [];
-//           if (this.board().has(element)) {
-//             continue;
-//           }
-//           pos.push(element);
-//           if (i === s) {
-//             for (let j = 0; j < pos.length; j++) {
-//               this.board.set(pos[j], cShip);
-//             }
-//           }
-//         }
-//       }
-//     }
-//   }
-//   // use bfs logic to ensure the ship will fit
-//   //cShip.damageArr[0] = [n1, n2];
-//   // add to board
-//   return "Ship placed";
-// }
